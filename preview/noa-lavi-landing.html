@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>נועה לביא · עיצוב גרפי ומיתוג לעסקים — תצוגה מקדימה</title>
+<meta name="description" content="מעצבת גרפית ואסטרטגית מותג. שפה חזותית שגורמת ללקוחות להבין תוך שלוש שניות למה אתם הבחירה הנכונה." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* ═══════════════ טוקנים ═══════════════ */
+:root{
+  --background:252 40% 4%;
+  --foreground:250 20% 96%;
+  --card:252 32% 8%;
+  --popover:252 34% 7%;
+  --primary:265 90% 66%;
+  --primary-foreground:0 0% 100%;
+  --secondary:252 26% 14%;
+  --muted:252 24% 13%;
+  --muted-foreground:250 12% 66%;
+  --accent:190 95% 55%;
+  --destructive:358 75% 59%;
+  --border:252 22% 18%;
+  --input:252 24% 16%;
+  --ring:265 90% 66%;
+  --radius:1rem;
+  --brand-violet:265 90% 66%;
+  --brand-fuchsia:318 88% 62%;
+  --brand-cyan:190 95% 55%;
+  --glow:272 90% 62%;
+}
+
+*{box-sizing:border-box;border-color:hsl(var(--border));}
+*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:"Heebo",system-ui,sans-serif;
+  background:hsl(var(--background));
+  color:hsl(var(--foreground));
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-wrap:pretty;
+  line-height:1.5;
+}
+h1,h2,h3,p,figure,blockquote,dl,dd{margin:0;}
+ul,ol{margin:0;padding:0;list-style:none;}
+a{color:inherit;text-decoration:none;}
+button,input,select,textarea{font:inherit;color:inherit;}
+img,svg{display:block;max-width:100%;}
+::selection{background:hsl(var(--brand-violet)/.35);}
+:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:3px;border-radius:4px;}
+
+/* ═══════════════ עזרים ═══════════════ */
+.shell{width:100%;max-width:80rem;margin-inline:auto;padding-inline:1.25rem;}
+@media(min-width:640px){.shell{padding-inline:2rem;}}
+@media(min-width:1024px){.shell{padding-inline:3rem;}}
+.space{padding-block:clamp(4.5rem,9vw,9rem);}
+.muted{color:hsl(var(--muted-foreground));}
+.ltr{direction:ltr;unicode-bidi:isolate;}
+
+/* ═══════════════ רקע aurora ═══════════════ */
+.aurora{position:fixed;inset:0;z-index:-10;overflow:hidden;pointer-events:none;background:hsl(var(--background));}
+.blob{position:absolute;border-radius:50%;}
+.blob-a{inset-block-start:-22%;inset-inline-start:-10%;width:55vmax;height:55vmax;background:hsl(var(--brand-violet)/.25);filter:blur(90px);animation:aurora-a 22s ease-in-out infinite;}
+.blob-b{inset-block-start:18%;inset-inline-end:-16%;width:48vmax;height:48vmax;background:hsl(var(--brand-fuchsia)/.20);filter:blur(100px);animation:aurora-b 27s ease-in-out infinite;}
+.blob-c{inset-block-end:-18%;inset-inline-start:22%;width:52vmax;height:52vmax;background:hsl(var(--brand-cyan)/.16);filter:blur(110px);animation:aurora-c 19s ease-in-out infinite;}
+.grid-layer{position:absolute;inset:0;opacity:.35;
+  background-image:linear-gradient(to right,hsl(var(--border)/.5) 1px,transparent 1px),linear-gradient(to bottom,hsl(var(--border)/.5) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 78%);}
+.vignette{position:absolute;inset:0;background:linear-gradient(to bottom,transparent,hsl(var(--background)/.4),hsl(var(--background)));}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");}
+
+@keyframes aurora-a{0%,100%{transform:translate3d(0,0,0) scale(1);}33%{transform:translate3d(6%,-8%,0) scale(1.15);}66%{transform:translate3d(-5%,6%,0) scale(.92);}}
+@keyframes aurora-b{0%,100%{transform:translate3d(0,0,0) scale(1.05);}40%{transform:translate3d(-9%,7%,0) scale(.9);}70%{transform:translate3d(7%,5%,0) scale(1.2);}}
+@keyframes aurora-c{0%,100%{transform:translate3d(0,0,0) scale(.95);}50%{transform:translate3d(5%,9%,0) scale(1.18);}}
+@keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:250% 50%;}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+@keyframes pulse-ring{0%{transform:scale(.9);opacity:.7;}70%,100%{transform:scale(1.6);opacity:0;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes toast-in{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+/* ═══════════════ אלמנטים משותפים ═══════════════ */
+.text-gradient{
+  background-image:linear-gradient(100deg,hsl(var(--brand-cyan)),hsl(var(--brand-violet)) 45%,hsl(var(--brand-fuchsia)) 75%,hsl(var(--brand-cyan)));
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 9s linear infinite;}
+
+.reveal{opacity:0;transform:translateY(28px);filter:blur(6px);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .75s ease;
+  transition-delay:calc(var(--i,0) * 90ms);will-change:opacity,transform;}
+.reveal.is-visible{opacity:1;transform:none;filter:none;}
+
+.card{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);
+  border:1px solid hsl(var(--border)/.6);background:hsl(var(--card)/.5);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  transition:transform .5s,border-color .5s,box-shadow .5s;height:100%;}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(135deg,hsl(var(--brand-violet)/.75),hsl(var(--brand-cyan)/.35) 45%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  pointer-events:none;opacity:.65;transition:opacity .4s;z-index:1;}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(22rem circle at var(--mx,50%) var(--my,0%),hsl(var(--glow)/.18),transparent 62%);
+  opacity:0;transition:opacity .45s;pointer-events:none;z-index:0;}
+.card:hover{transform:translateY(-4px);border-color:hsl(var(--primary)/.4);box-shadow:0 24px 70px -30px hsl(var(--glow)/.75);}
+.card:hover::before{opacity:1;}
+.card:hover::after{opacity:1;}
+.card > .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;border:1px solid hsl(var(--border)/.7);
+  background:hsl(var(--card)/.4);border-radius:999px;padding:.375rem .875rem;font-size:.75rem;font-weight:600;
+  letter-spacing:.02em;color:hsl(var(--accent));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);width:fit-content;}
+.eyebrow i{width:.375rem;height:.375rem;border-radius:50%;background:hsl(var(--accent));display:block;}
+
+.head{display:flex;flex-direction:column;gap:1rem;}
+.head.center{align-items:center;text-align:center;}
+.head h2{max-width:22ch;font-size:clamp(1.9rem,4.2vw,3.15rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;}
+.head p{max-width:58ch;font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.7;color:hsl(var(--muted-foreground));}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;
+  font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .3s,box-shadow .3s,background-color .3s,border-color .3s;
+  padding:.6rem 1.25rem;font-size:.9rem;white-space:nowrap;}
+.btn-lg{padding:1rem 1.75rem;font-size:1rem;}
+.btn-primary{background:hsl(var(--primary));color:hsl(var(--primary-foreground));box-shadow:0 0 40px -8px hsl(var(--glow)/.9);}
+.btn-primary:hover{background:hsl(var(--primary)/.9);box-shadow:0 0 60px -6px hsl(var(--glow));}
+.btn-primary:disabled{opacity:.7;cursor:not-allowed;}
+.btn-outline{border-color:hsl(var(--border)/.7);background:hsl(var(--card)/.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:hsl(var(--foreground));}
+.btn-outline:hover{background:hsl(var(--card)/.75);}
+.btn-block{width:100%;}
+.icon{width:1.25rem;height:1.25rem;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.icon-sm{width:1rem;height:1rem;}
+
+/* ═══════════════ ניווט ═══════════════ */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:50;}
+.progress{height:2px;transform-origin:right;transform:scaleX(0);
+  background:linear-gradient(to left,hsl(var(--brand-cyan)),hsl(var(--brand-violet)),hsl(var(--brand-fuchsia)));transition:transform .15s linear;}
+.navwrap{border-bottom:1px solid transparent;transition:all .5s;}
+.navwrap.scrolled{border-bottom-color:hsl(var(--border)/.6);background:hsl(var(--background)/.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
+nav.main{display:flex;align-items:center;justify-content:space-between;padding-block:1.25rem;transition:padding .5s;}
+.navwrap.scrolled nav.main{padding-block:.75rem;}
+.brand{display:flex;align-items:center;gap:.75rem;}
+.brand .name{display:none;flex-direction:column;line-height:1;}
+@media(min-width:640px){.brand .name{display:flex;}}
+.brand .name b{font-size:.875rem;font-weight:700;letter-spacing:-.01em;}
+.brand .name span{margin-top:.25rem;font-size:.65rem;font-weight:500;letter-spacing:.28em;color:hsl(var(--muted-foreground));}
+.navlinks{display:none;align-items:center;gap:.25rem;}
+@media(min-width:1024px){.navlinks{display:flex;}}
+.navlinks a{border-radius:999px;padding:.5rem 1rem;font-size:.875rem;font-weight:500;color:hsl(var(--muted-foreground));transition:color .2s;}
+.navlinks a:hover{color:hsl(var(--foreground));}
+.navcta{display:none;}
+@media(min-width:640px){.navcta{display:inline-flex;}}
+.burger{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:.75rem;
+  border:1px solid hsl(var(--border)/.7);background:hsl(var(--card)/.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;}
+@media(min-width:1024px){.burger{display:none;}}
+.drawer{position:fixed;inset:0;z-index:60;display:none;}
+.drawer[data-open="true"]{display:block;}
+.drawer .scrim{position:absolute;inset:0;background:hsl(var(--background)/.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.drawer .panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(88vw,20rem);padding:1.5rem;
+  border-inline-start:1px solid hsl(var(--border)/.6);background:hsl(var(--background)/.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;}
+.drawer .panel h2{font-size:1rem;font-weight:700;}
+.drawer .panel ul{margin-top:2rem;display:flex;flex-direction:column;gap:.25rem;}
+.drawer .panel ul a{display:block;border-radius:.75rem;padding:.75rem;font-size:1.125rem;font-weight:500;color:hsl(var(--muted-foreground));transition:.2s;}
+.drawer .panel ul a:hover{background:hsl(var(--secondary)/.6);color:hsl(var(--foreground));}
+.drawer .close{position:absolute;top:1.25rem;inset-inline-start:1.25rem;background:none;border:0;cursor:pointer;color:hsl(var(--muted-foreground));}
+
+/* ═══════════════ hero ═══════════════ */
+.hero{position:relative;display:flex;min-height:100dvh;width:100%;align-items:center;overflow:hidden;}
+.spotlight{position:absolute;inset:0;pointer-events:none;opacity:.7;
+  background:radial-gradient(24rem circle at var(--mx,70%) var(--my,30%),hsl(var(--glow)/.16),transparent 60%);}
+.hero .shell{position:relative;z-index:10;padding-top:8rem;padding-bottom:7rem;}
+@media(min-width:640px){.hero .shell{padding-top:9rem;}}
+.hero .col{display:flex;max-width:52rem;flex-direction:column;align-items:flex-start;gap:1.75rem;}
+.pill{display:inline-flex;align-items:center;gap:.625rem;border-radius:999px;border:1px solid hsl(var(--border)/.7);
+  background:hsl(var(--card)/.5);padding:.5rem 1rem .5rem .75rem;font-size:.875rem;color:hsl(var(--muted-foreground));
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
+.dot{position:relative;display:flex;width:.5rem;height:.5rem;flex:none;}
+.dot i{position:absolute;inset:0;border-radius:50%;background:hsl(var(--accent));animation:pulse-ring 2.4s cubic-bezier(.24,0,.38,1) infinite;}
+.dot b{position:relative;width:.5rem;height:.5rem;border-radius:50%;background:hsl(var(--accent));}
+h1{font-size:clamp(2.6rem,7.2vw,5.75rem);font-weight:900;line-height:.95;letter-spacing:-.03em;}
+h1 span{display:block;}
+.hero .sub{max-width:46ch;font-size:clamp(1.0625rem,1.8vw,1.25rem);line-height:1.7;color:hsl(var(--muted-foreground));}
+.hero .ctas{display:flex;flex-direction:column;gap:.75rem;}
+@media(min-width:640px){.hero .ctas{flex-direction:row;align-items:center;}}
+.hero .role{font-size:.875rem;color:hsl(var(--muted-foreground)/.85);}
+.stats{margin-top:1.5rem;display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2rem 1.5rem;border-top:1px solid hsl(var(--border)/.6);padding-top:2rem;}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));}}
+.stats > div{display:flex;flex-direction:column;gap:.25rem;}
+.stats dd{order:1;font-size:clamp(1.875rem,3vw,2.25rem);font-weight:800;letter-spacing:-.02em;
+  background-image:linear-gradient(140deg,hsl(var(--foreground)),hsl(var(--brand-violet)));
+  -webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;}
+.stats dt{order:2;font-size:.875rem;color:hsl(var(--muted-foreground));}
+.scrollhint{position:absolute;inset-inline:0;bottom:1.5rem;z-index:10;margin-inline:auto;width:fit-content;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.5rem 1rem;font-size:.75rem;color:hsl(var(--muted-foreground));transition:color .2s;}
+.scrollhint:hover{color:hsl(var(--foreground));}
+.scrollhint .icon{animation:bob 2.4s ease-in-out infinite;}
+
+/* ═══════════════ מרקיז ═══════════════ */
+.marquee{position:relative;border-block:1px solid hsl(var(--border)/.5);padding-block:2rem;}
+.marquee .track-wrap{overflow:hidden;
+  -webkit-mask-image:linear-gradient(to left,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(to left,transparent,#000 12%,#000 88%,transparent);}
+.marquee ul{display:flex;width:max-content;align-items:center;gap:3rem;animation:marquee 38s linear infinite;}
+@media(min-width:640px){.marquee ul{gap:4rem;}}
+.marquee li{white-space:nowrap;font-size:1.125rem;font-weight:600;letter-spacing:.02em;color:hsl(var(--muted-foreground)/.55);transition:color .3s;}
+.marquee li:hover{color:hsl(var(--foreground));}
+@media(min-width:640px){.marquee li{font-size:1.25rem;}}
+
+/* ═══════════════ רשתות ═══════════════ */
+.grid-3{display:grid;gap:1.25rem;margin-top:3.5rem;}
+@media(min-width:768px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.grid-2{display:grid;gap:1.25rem;margin-top:3.5rem;}
+@media(min-width:640px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.pad{padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;height:100%;}
+@media(min-width:640px){.pad{padding:2.25rem;}}
+
+/* כאבים */
+.badge-x{display:flex;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;border-radius:.75rem;
+  border:1px solid hsl(var(--destructive)/.3);background:hsl(var(--destructive)/.1);color:hsl(var(--destructive));flex:none;}
+.pain-problem{font-size:1.125rem;font-weight:600;line-height:1.4;color:hsl(var(--foreground)/.9);}
+.pain-answer{margin-top:auto;display:flex;align-items:flex-start;gap:.75rem;border-top:1px solid hsl(var(--border)/.6);padding-top:1.25rem;}
+.pain-answer .icon{margin-top:.125rem;color:hsl(var(--accent));}
+.pain-answer p{font-size:1rem;line-height:1.7;color:hsl(var(--muted-foreground));}
+
+/* שירותים */
+.svc-icon{display:flex;width:3rem;height:3rem;align-items:center;justify-content:center;border-radius:1rem;
+  border:1px solid hsl(var(--primary)/.3);background:hsl(var(--primary)/.1);color:hsl(var(--primary));flex:none;}
+.svc h3{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;}
+.svc .tag{font-size:1rem;line-height:1.7;color:hsl(var(--muted-foreground));}
+.checks{margin-top:auto;display:flex;flex-direction:column;gap:.75rem;border-top:1px solid hsl(var(--border)/.6);padding-top:1.5rem;}
+.checks li{display:flex;align-items:flex-start;gap:.75rem;font-size:.95rem;color:hsl(var(--foreground)/.85);}
+.checks .icon{margin-top:.25rem;color:hsl(var(--accent));}
+
+/* פורטפוליו */
+.bento{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:3.5rem;}
+@media(min-width:640px){.bento{grid-template-columns:repeat(6,minmax(0,1fr));}}
+.tile{position:relative;isolation:isolate;height:clamp(14rem,26vw,20rem);width:100%;overflow:hidden;border-radius:var(--radius);
+  border:1px solid hsl(var(--border)/.6);background:hsl(var(--card)/.4);transition:transform .5s,box-shadow .5s;display:block;}
+.tile:hover{transform:translateY(-4px);box-shadow:0 30px 80px -40px hsl(var(--glow));}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:3;
+  background:linear-gradient(135deg,hsl(var(--brand-violet)/.75),hsl(var(--brand-cyan)/.35) 45%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;opacity:.65;transition:opacity .4s;}
+.tile:hover::before{opacity:1;}
+.tile svg.art{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.22,1,.36,1);}
+.tile:hover svg.art{transform:scale(1.06);}
+.tile .scrim{position:absolute;inset:0;background:linear-gradient(to top,hsl(var(--background)),hsl(var(--background)/.45),transparent);}
+.tile .meta{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:.375rem;padding:1.5rem;}
+@media(min-width:640px){.tile .meta{padding:1.75rem;}}
+.tile .cat{font-size:.75rem;font-weight:500;letter-spacing:.02em;color:hsl(var(--accent));}
+.tile .row{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;}
+.tile h3{font-size:clamp(1.5rem,2.4vw,1.875rem);font-weight:800;letter-spacing:-.02em;}
+.tile .year{font-size:.875rem;font-weight:500;color:hsl(var(--muted-foreground));}
+.tile .arrow{position:absolute;inset-inline-end:1.5rem;top:1.5rem;z-index:2;display:flex;width:2.5rem;height:2.5rem;
+  align-items:center;justify-content:center;border-radius:50%;border:1px solid hsl(var(--border)/.7);
+  background:hsl(var(--background)/.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .5s;}
+.tile:hover .arrow{opacity:1;}
+@media(min-width:640px){
+  .tile .arrow{inset-inline-end:1.75rem;top:1.75rem;}
+  .bento > *{grid-column:span 3;}
+}
+@media(min-width:1024px){
+  .bento > *:nth-child(1){grid-column:span 4;}
+  .bento > *:nth-child(2){grid-column:span 2;}
+  .bento > *:nth-child(3){grid-column:span 2;}
+  .bento > *:nth-child(4){grid-column:span 2;}
+  .bento > *:nth-child(5){grid-column:span 2;}
+  .bento > *:nth-child(6){grid-column:span 6;}
+}
+
+/* תהליך */
+.steps{position:relative;margin-top:3.5rem;display:grid;gap:2rem;}
+@media(min-width:1024px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;}}
+.steps .line{position:absolute;inset-block:0;inset-inline-start:.9375rem;width:1px;
+  background:linear-gradient(to bottom,hsl(var(--brand-cyan)/.6),hsl(var(--brand-violet)/.5),transparent);}
+@media(min-width:1024px){.steps .line{inset-block:auto;top:1rem;inset-inline:0;height:1px;width:100%;
+  background:linear-gradient(to left,hsl(var(--brand-cyan)/.6),hsl(var(--brand-violet)/.5),hsl(var(--brand-fuchsia)/.2));}}
+.steps li{position:relative;display:flex;flex-direction:column;gap:.75rem;padding-inline-start:3rem;}
+@media(min-width:1024px){.steps li{padding-inline-start:0;}}
+.steps .num{position:absolute;inset-inline-start:0;top:0;display:flex;width:2rem;height:2rem;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid hsl(var(--primary)/.4);background:hsl(var(--background));font-size:.75rem;font-weight:700;
+  color:hsl(var(--primary));box-shadow:0 0 24px -4px hsl(var(--glow));}
+@media(min-width:1024px){.steps .num{position:relative;margin-bottom:1rem;inset-inline-start:auto;}}
+.steps .label{font-size:.75rem;font-weight:600;letter-spacing:.2em;color:hsl(var(--accent));}
+.steps h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;}
+.steps p{max-width:42ch;font-size:1rem;line-height:1.7;color:hsl(var(--muted-foreground));}
+
+/* המלצות */
+.quote{width:2rem;height:2rem;color:hsl(var(--primary)/.7);flex:none;}
+.tst blockquote{font-size:1.125rem;line-height:1.7;color:hsl(var(--foreground)/.9);}
+.tst figcaption{margin-top:auto;display:flex;align-items:center;gap:.75rem;border-top:1px solid hsl(var(--border)/.6);padding-top:1.25rem;}
+.avatar{display:flex;aspect-ratio:1/1;width:2.75rem;flex:none;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid hsl(var(--border)/.7);background:linear-gradient(135deg,hsl(var(--brand-violet)/.3),hsl(var(--brand-cyan)/.2));font-size:.875rem;font-weight:700;}
+.tst .who{display:flex;flex-direction:column;}
+.tst .who b{font-size:.875rem;font-weight:600;}
+.tst .who span{font-size:.875rem;color:hsl(var(--muted-foreground));}
+
+/* חבילות */
+.plans{display:grid;gap:1.25rem;margin-top:3.5rem;align-items:stretch;}
+@media(min-width:1024px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.plan.featured{border-color:hsl(var(--primary)/.45);background:hsl(var(--card)/.7);box-shadow:0 30px 90px -45px hsl(var(--glow));}
+@media(min-width:1024px){.plan.featured{transform:translateY(-.75rem);}.plan.featured:hover{transform:translateY(-1.1rem);}}
+.plan .top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;}
+.plan h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;}
+.tagpill{flex:none;border-radius:999px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));padding:.25rem .75rem;font-size:.75rem;font-weight:600;}
+.plan .pitch{font-size:.875rem;line-height:1.7;color:hsl(var(--muted-foreground));}
+.price{display:flex;align-items:baseline;gap:.5rem;border-block:1px solid hsl(var(--border)/.6);padding-block:1.25rem;}
+.price small{font-size:.875rem;color:hsl(var(--muted-foreground));}
+.price b{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;}
+.plan .btn{margin-top:auto;}
+
+/* שאלות */
+.faq-grid{display:grid;gap:3rem;}
+@media(min-width:1024px){.faq-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4rem;}}
+.acc-item{border-bottom:1px solid hsl(var(--border)/.6);}
+.acc-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem;background:none;border:0;
+  cursor:pointer;padding:1.25rem 0;text-align:start;font-size:1.125rem;font-weight:600;transition:color .2s;}
+.acc-btn:hover{color:hsl(var(--primary));}
+.acc-btn[aria-expanded="true"]{color:hsl(var(--primary));}
+.acc-btn .chev{transition:transform .3s;flex:none;}
+.acc-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.acc-panel{overflow:hidden;height:0;transition:height .3s ease;}
+.acc-panel p{padding-bottom:1.25rem;font-size:1rem;line-height:1.75;color:hsl(var(--muted-foreground));}
+
+/* ═══════════════ טופס ═══════════════ */
+.contact-grid{display:grid;gap:1.25rem;margin-top:3.5rem;}
+@media(min-width:1024px){.contact-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);}}
+form{display:flex;flex-direction:column;gap:1.25rem;}
+.field{display:flex;flex-direction:column;gap:.5rem;}
+.field label{font-size:.875rem;font-weight:500;}
+.field label .opt{font-weight:400;color:hsl(var(--muted-foreground));}
+.control{height:3rem;width:100%;border-radius:.5rem;border:1px solid hsl(var(--border)/.7);background:hsl(var(--background)/.6);
+  padding-inline:.875rem;transition:border-color .2s,box-shadow .2s;}
+textarea.control{height:auto;min-height:8rem;padding-block:.75rem;resize:vertical;line-height:1.6;}
+select.control{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a09bb5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left .875rem center;padding-inline-end:.875rem;padding-inline-start:2.5rem;}
+select.control option{background:hsl(var(--popover));color:hsl(var(--foreground));}
+.control::placeholder{color:hsl(var(--muted-foreground)/.7);}
+.control:focus{border-color:hsl(var(--ring));box-shadow:0 0 0 3px hsl(var(--ring)/.25);outline:none;}
+.control[aria-invalid="true"]{border-color:hsl(var(--destructive));}
+.err{font-size:.8125rem;font-weight:500;color:hsl(var(--destructive));min-height:0;}
+.err:empty{display:none;}
+.pair{display:grid;gap:1.25rem;}
+@media(min-width:640px){.pair{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.consent{display:flex;align-items:flex-start;gap:.75rem;border-radius:.75rem;border:1px solid hsl(var(--border)/.6);
+  background:hsl(var(--background)/.4);padding:1rem;}
+.consent input{margin-top:.2rem;width:1.05rem;height:1.05rem;flex:none;accent-color:hsl(var(--primary));cursor:pointer;}
+.consent label{font-size:.875rem;font-weight:400;line-height:1.7;color:hsl(var(--muted-foreground));cursor:pointer;}
+.spinner{width:1.25rem;height:1.25rem;border-radius:50%;border:2px solid hsl(var(--primary-foreground)/.35);
+  border-top-color:hsl(var(--primary-foreground));animation:spin .7s linear infinite;flex:none;}
+.success{display:flex;min-height:26rem;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;text-align:center;}
+.success .ring{display:flex;width:4rem;height:4rem;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid hsl(var(--accent)/.4);background:hsl(var(--accent)/.1);color:hsl(var(--accent));}
+.success h3{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;}
+.success p{max-width:42ch;font-size:1rem;line-height:1.7;color:hsl(var(--muted-foreground));}
+.hidden{display:none !important;}
+
+.channels{display:flex;flex-direction:column;gap:.5rem;}
+.channels a{display:flex;align-items:center;gap:1rem;border-radius:.75rem;border:1px solid hsl(var(--border)/.6);
+  background:hsl(var(--background)/.4);padding:1rem;transition:border-color .2s,background-color .2s;}
+.channels a:hover{border-color:hsl(var(--primary)/.4);background:hsl(var(--background)/.7);}
+.channels .box{display:flex;width:2.5rem;height:2.5rem;flex:none;align-items:center;justify-content:center;border-radius:.5rem;
+  border:1px solid hsl(var(--border)/.7);background:hsl(var(--card)/.6);}
+.channels .box.v{color:hsl(var(--primary));}
+.channels .box.c{color:hsl(var(--accent));}
+.channels .txt{display:flex;min-width:0;flex-direction:column;}
+.channels .txt small{font-size:.75rem;color:hsl(var(--muted-foreground));}
+.channels .txt b{font-size:.875rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sla{margin-top:auto;display:flex;align-items:center;gap:.75rem;border-radius:.75rem;border:1px solid hsl(var(--accent)/.25);
+  background:hsl(var(--accent)/.05);padding:1rem;}
+.sla p{font-size:.875rem;color:hsl(var(--foreground)/.85);}
+.sla .icon{color:hsl(var(--accent));}
+
+/* toast */
+.toasts{position:fixed;inset-block-end:1.25rem;inset-inline-start:1.25rem;z-index:100;display:flex;flex-direction:column;gap:.5rem;max-width:min(24rem,90vw);}
+.toast{display:flex;gap:.75rem;border-radius:.75rem;border:1px solid hsl(var(--border));background:hsl(var(--popover));
+  padding:1rem;box-shadow:0 20px 60px -20px #000;animation:toast-in .3s cubic-bezier(.22,1,.36,1);}
+.toast .icon{flex:none;margin-top:.125rem;}
+.toast.ok .icon{color:hsl(var(--accent));}
+.toast.bad .icon{color:hsl(var(--destructive));}
+.toast b{display:block;font-size:.875rem;font-weight:600;}
+.toast p{margin-top:.25rem;font-size:.8125rem;line-height:1.6;color:hsl(var(--muted-foreground));}
+
+/* פוטר */
+footer{border-top:1px solid hsl(var(--border)/.6);background:hsl(var(--background)/.4);}
+footer .wrap{display:flex;flex-direction:column;gap:2.5rem;padding-block:3.5rem;}
+footer .top{display:flex;flex-direction:column;gap:2.5rem;}
+@media(min-width:768px){footer .top{flex-direction:row;align-items:flex-start;justify-content:space-between;}}
+footer .about{display:flex;max-width:38ch;flex-direction:column;gap:1rem;}
+footer .about p{font-size:.875rem;line-height:1.7;color:hsl(var(--muted-foreground));}
+footer nav ul{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;}
+footer nav a{font-size:.875rem;color:hsl(var(--muted-foreground));transition:color .2s;}
+footer nav a:hover{color:hsl(var(--foreground));}
+footer nav a.hot{font-weight:500;color:hsl(var(--accent));}
+.social{display:flex;align-items:center;gap:.5rem;}
+.social a{display:flex;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid hsl(var(--border)/.7);background:hsl(var(--card)/.4);color:hsl(var(--muted-foreground));transition:.2s;}
+.social a:hover{border-color:hsl(var(--primary)/.4);color:hsl(var(--foreground));}
+footer .bottom{display:flex;flex-direction:column;gap:.5rem;border-top:1px solid hsl(var(--border)/.6);padding-top:1.5rem;
+  font-size:.875rem;color:hsl(var(--muted-foreground));}
+@media(min-width:640px){footer .bottom{flex-direction:row;align-items:center;justify-content:space-between;}}
+
+.note{margin-top:2rem;text-align:center;font-size:.875rem;color:hsl(var(--muted-foreground));}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  .reveal{opacity:1;transform:none;filter:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ רקע ═══════════ -->
+<div class="aurora" aria-hidden="true">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+  <div class="grid-layer"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+
+<!-- ═══════════ סמלים ═══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="hsl(var(--brand-cyan))"/>
+      <stop offset="55%" stop-color="hsl(var(--brand-violet))"/>
+      <stop offset="100%" stop-color="hsl(var(--brand-fuchsia))"/>
+    </linearGradient>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-arrow-up-left" viewBox="0 0 24 24"><path d="M17 17 7 7M7 17V7h10"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8L4 10.7l6.1 1.9L12 18.4l1.9-5.8 6.1-1.9-6.1-1.9zM5 3v4M3 5h4M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8l-9-5-9 5v8l9 5 9-5zM3.3 7.5 12 12.5l8.7-5M12 22V12.5"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3-2 5-5 5-9V5H3v7h4M14 21c3-2 5-5 5-9V5h-5v7h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  </defs>
+</svg>
+
+<!-- ═══════════ ניווט ═══════════ -->
+<header class="topbar">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="navwrap" id="navwrap">
+    <nav class="main shell" aria-label="ניווט ראשי">
+      <a href="#top" class="brand" aria-label="נועה לביא — לראש הדף">
+        <svg viewBox="0 0 40 40" style="width:2.25rem;height:2.25rem;flex:none" role="img" aria-label="לוגו">
+          <rect x="1.25" y="1.25" width="37.5" height="37.5" rx="12" fill="url(#logoGrad)" fill-opacity=".12" stroke="url(#logoGrad)" stroke-width="1.6"/>
+          <path d="M13 27.5V12.5L25.5 27.5V12.5" fill="none" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="28.6" cy="27" r="1.9" fill="hsl(var(--brand-fuchsia))"/>
+        </svg>
+        <span class="name"><b>נועה לביא</b><span class="ltr">NOA LAVI</span></span>
+      </a>
+
+      <ul class="navlinks">
+        <li><a href="#services">שירותים</a></li>
+        <li><a href="#work">עבודות</a></li>
+        <li><a href="#process">תהליך</a></li>
+        <li><a href="#packages">חבילות</a></li>
+        <li><a href="#faq">שאלות</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:.5rem">
+        <a href="#contact" class="btn btn-primary navcta" style="box-shadow:0 0 28px -6px hsl(var(--glow)/.9)">בואו נדבר</a>
+        <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-open="false" role="dialog" aria-modal="true" aria-label="תפריט">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <button class="close" data-close aria-label="סגירת תפריט"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h2>תפריט</h2>
+    <ul>
+      <li><a href="#services" data-close>שירותים</a></li>
+      <li><a href="#work" data-close>עבודות</a></li>
+      <li><a href="#process" data-close>תהליך</a></li>
+      <li><a href="#packages" data-close>חבילות</a></li>
+      <li><a href="#faq" data-close>שאלות</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary btn-block" style="margin-top:1.5rem" data-close>בואו נדבר</a>
+  </div>
+</div>
+
+<main>
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="top">
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="col">
+      <div class="pill">
+        <span class="dot"><i></i><b></b></span>
+        <span>פנויה לשני פרויקטים חדשים ברבעון הקרוב</span>
+      </div>
+
+      <h1>
+        <span>המותג שלך שווה</span>
+        <span class="text-gradient">הרבה יותר</span>
+        <span>ממה שהוא נראה</span>
+      </h1>
+
+      <p class="sub">אני בונה שפה חזותית שגורמת ללקוחות שלך להבין תוך שלוש שניות למה אתם הבחירה הנכונה — ולהיות מוכנים לשלם על זה יותר.</p>
+
+      <div class="ctas">
+        <a href="#contact" class="btn btn-primary btn-lg magnetic"><svg class="icon"><use href="#i-sparkles"/></svg>בואו נדבר על המותג שלכם</a>
+        <a href="#work" class="btn btn-outline btn-lg magnetic">לצפייה בעבודות</a>
+      </div>
+
+      <p class="role">מעצבת גרפית ואסטרטגית מותג · תל אביב ומרחוק, מכל מקום</p>
+
+      <dl class="stats">
+        <div><dd class="ltr" data-count="120" data-suffix="+">0</dd><dt>מותגים שעוצבו</dt></div>
+        <div><dd class="ltr" data-count="9" data-suffix="">0</dd><dt>שנים בתחום</dt></div>
+        <div><dd class="ltr" data-count="96" data-suffix="%">0</dd><dt>לקוחות שחוזרים</dt></div>
+        <div><dd class="ltr" data-count="24" data-suffix="ש׳">0</dd><dt>זמן תגובה</dt></div>
+      </dl>
+    </div>
+  </div>
+  <a href="#services" class="scrollhint"><span>גללו למטה</span><svg class="icon"><use href="#i-arrow-down"/></svg></a>
+</section>
+
+<!-- ═══════════ לקוחות ═══════════ -->
+<section class="marquee" aria-label="לקוחות">
+  <div class="track-wrap"><ul id="marquee"></ul></div>
+</section>
+
+<!-- ═══════════ כאבים ═══════════ -->
+<section class="space" id="pain">
+  <div class="shell">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i>נשמע מוכר?</span>
+      <h2>רוב העסקים לא סובלים מבעיית עיצוב. הם סובלים מבעיית עקביות.</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="reveal" style="--i:0">
+        <div class="card"><div class="inner pad">
+          <span class="badge-x"><svg class="icon"><use href="#i-x"/></svg></span>
+          <p class="pain-problem">האתר, המצגת והאינסטגרם נראים כאילו שלושה אנשים שונים עיצבו אותם.</p>
+          <div class="pain-answer"><svg class="icon"><use href="#i-arrow-left"/></svg><p>שפה חזותית אחת, מתועדת ב-Brand Book, שקשה לסטות ממנה בטעות.</p></div>
+        </div></div>
+      </div>
+      <div class="reveal" style="--i:1">
+        <div class="card"><div class="inner pad">
+          <span class="badge-x"><svg class="icon"><use href="#i-x"/></svg></span>
+          <p class="pain-problem">אתם מסבירים ללקוח למה אתם יקרים יותר, במקום שזה יהיה מובן מאליו.</p>
+          <div class="pain-answer"><svg class="icon"><use href="#i-arrow-left"/></svg><p>עיצוב שמתמחר אתכם למעלה עוד לפני שפתחתם את הפה.</p></div>
+        </div></div>
+      </div>
+      <div class="reveal" style="--i:2">
+        <div class="card"><div class="inner pad">
+          <span class="badge-x"><svg class="icon"><use href="#i-x"/></svg></span>
+          <p class="pain-problem">כל פוסט, כל מודעה, כל מצגת — פרויקט מחדש שגוזל שעות.</p>
+          <div class="pain-answer"><svg class="icon"><use href="#i-arrow-left"/></svg><p>ערכת תבניות שהצוות שלכם ממלא לבד, ותמיד יוצא במותג.</p></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ שירותים ═══════════ -->
+<section class="space" id="services">
+  <div class="shell">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i>מה אני עושה</span>
+      <h2>ארבע דרכים שבהן המותג שלכם מפסיק להתנצל</h2>
+      <p>אפשר לקחת הכל, אפשר לקחת חתיכה אחת. בכל מקרה זה מתחיל באסטרטגיה ונגמר בקבצים שאתם באמת יודעים להשתמש בהם.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="reveal" style="--i:0">
+        <div class="card svc"><div class="inner pad">
+          <span class="svc-icon"><svg class="icon" style="width:1.5rem;height:1.5rem"><use href="#i-sparkles"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <h3>מיתוג ושפה חזותית</h3><p class="tag">לוגו זה 10% מהעבודה. השאר זה מה שגורם לו לעבוד.</p>
+          </div>
+          <ul class="checks">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>מחקר שוק ואסטרטגיית מותג</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>לוגו, מערכת סימנים ווריאציות</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>פלטה, טיפוגרפיה ו-Brand Book מלא</span></li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="reveal" style="--i:1">
+        <div class="card svc"><div class="inner pad">
+          <span class="svc-icon"><svg class="icon" style="width:1.5rem;height:1.5rem"><use href="#i-monitor"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <h3>עיצוב דיגיטלי</h3><p class="tag">אתר שנראה יקר, ומוכר בשקט בזמן שאתם ישנים.</p>
+          </div>
+          <ul class="checks">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>אתרי תדמית, דפי נחיתה ואפליקציות</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>Design System מסודר ב-Figma</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>מסירה מוכנה למפתחים, ל-Webflow או ל-Lovable</span></li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="reveal" style="--i:0">
+        <div class="card svc"><div class="inner pad">
+          <span class="svc-icon"><svg class="icon" style="width:1.5rem;height:1.5rem"><use href="#i-instagram"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <h3>סושיאל ותוכן</h3><p class="tag">להפסיק להמציא את הגלגל בכל פוסט מחדש.</p>
+          </div>
+          <ul class="checks">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>ערכת תבניות ב-Figma או ב-Canva</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>קריאייטיב לקמפיינים ומודעות</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>מדריך שימוש קצר שהצוות באמת קורא</span></li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="reveal" style="--i:1">
+        <div class="card svc"><div class="inner pad">
+          <span class="svc-icon"><svg class="icon" style="width:1.5rem;height:1.5rem"><use href="#i-package"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <h3>דפוס ואריזה</h3><p class="tag">הרגע שבו המותג נכנס פיזית ליד של הלקוח.</p>
+          </div>
+          <ul class="checks">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>אריזות, תוויות ומדבקות</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>קטלוגים, ברושורים וכרטיסי ביקור</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>ליווי צמוד מול בית הדפוס עד הגרסה הסופית</span></li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ עבודות ═══════════ -->
+<section class="space" id="work">
+  <div class="shell">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i>עבודות נבחרות</span>
+      <h2>פרויקטים שאני עדיין גאה בהם</h2>
+      <p>מבחר קטן מתוך העבודות. תיק העבודות המלא נשלח בשיחת ההיכרות.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+    <p class="note reveal">התמונות כאן הן placeholder — תיק העבודות המלא נשלח בשיחת ההיכרות.</p>
+  </div>
+</section>
+
+<!-- ═══════════ תהליך ═══════════ -->
+<section class="space" id="process">
+  <div class="shell">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i>איך זה עובד</span>
+      <h2>ארבעה שלבים, אפס הפתעות</h2>
+      <p>אתם יודעים בכל רגע איפה הפרויקט עומד, מה השלב הבא ומתי הוא נגמר.</p>
+    </div>
+
+    <ol class="steps">
+      <span class="line" aria-hidden="true"></span>
+      <li class="reveal" style="--i:0">
+        <span class="num">1</span>
+        <span class="label ltr">שלב 01</span>
+        <h3>שיחת היכרות · 30 דקות</h3>
+        <p>בלי מצגת מכירה. אני שואלת, אתם מספרים, ובסוף השיחה יש לכם תמונה ברורה — גם אם התשובה היא שאנחנו לא מתאימים.</p>
+      </li>
+      <li class="reveal" style="--i:1">
+        <span class="num">2</span>
+        <span class="label ltr">שלב 02</span>
+        <h3>אסטרטגיה ומיפוי</h3>
+        <p>לפני שנוגעים בפיקסל אחד: מי הקהל, מול מי אתם מתחרים, ואיך בדיוק אתם רוצים שירגישו כשהם רואים אתכם.</p>
+      </li>
+      <li class="reveal" style="--i:2">
+        <span class="num">3</span>
+        <span class="label ltr">שלב 03</span>
+        <h3>עיצוב וזיקוק</h3>
+        <p>שני כיוונים, לא שבעה. בוחרים אחד ומזקקים אותו עד הסוף — כי בחירה מתוך שבעה כיוונים היא לא בחירה, היא בלבול.</p>
+      </li>
+      <li class="reveal" style="--i:3">
+        <span class="num">4</span>
+        <span class="label ltr">שלב 04</span>
+        <h3>מסירה וליווי</h3>
+        <p>כל קבצי המקור, Brand Book, ושלושה חודשי ליווי בלי תשלום — כדי שמה שעיצבנו באמת ייושם ולא יישאר בתיקייה.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ המלצות ═══════════ -->
+<section class="space" id="testimonials">
+  <div class="shell">
+    <div class="head center reveal" style="margin-inline:auto">
+      <span class="eyebrow"><i></i>מה אומרים</span>
+      <h2>התוצאה, לא המחמאה</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="reveal" style="--i:0">
+        <div class="card tst"><figure class="inner pad" style="gap:1.5rem">
+          <svg class="quote"><use href="#i-quote"/></svg>
+          <blockquote>העלינו מחירים ב-30% חודש אחרי ההשקה מחדש. אף לקוח לא שאל למה. זה כל מה שצריך לדעת.</blockquote>
+          <figcaption><span class="avatar">מ</span><span class="who"><b>מיכל ברקת</b><span>מייסדת · ALMENDA</span></span></figcaption>
+        </figure></div>
+      </div>
+      <div class="reveal" style="--i:1">
+        <div class="card tst"><figure class="inner pad" style="gap:1.5rem">
+          <svg class="quote"><use href="#i-quote"/></svg>
+          <blockquote>בפעם הראשונה הצוות שלנו מוציא חומרים בלי לשאול אותי שאלה אחת. ה-Brand Book פשוט עובד.</blockquote>
+          <figcaption><span class="avatar">י</span><span class="who"><b>יונתן שגב</b><span>סמנכ״ל שיווק · FOLD</span></span></figcaption>
+        </figure></div>
+      </div>
+      <div class="reveal" style="--i:2">
+        <div class="card tst"><figure class="inner pad" style="gap:1.5rem">
+          <svg class="quote"><use href="#i-quote"/></svg>
+          <blockquote>היא הבינה את העסק שלי טוב יותר ממני תוך שיחה אחת, ואז ציירה בדיוק את זה.</blockquote>
+          <figcaption><span class="avatar">ד</span><span class="who"><b>דנה אלוני</b><span>בעלים · כרמל 12</span></span></figcaption>
+        </figure></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ חבילות ═══════════ -->
+<section class="space" id="packages">
+  <div class="shell">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i>חבילות</span>
+      <h2>מחיר ברור מראש, בלי הפתעות באמצע</h2>
+      <p>כל הצעת מחיר סגורה ומפורטת נשלחת אחרי שיחת ההיכרות. המספרים כאן הם נקודת הפתיחה.</p>
+    </div>
+
+    <div class="plans">
+      <div class="reveal" style="--i:0">
+        <div class="card plan"><div class="inner pad" style="gap:1.5rem">
+          <div class="top"><h3>ריענון מותג</h3></div>
+          <p class="pitch">יש לכם מותג, הוא פשוט התיישן. משאירים את הנכסים שעובדים ומחליפים את מה שלא.</p>
+          <div class="price"><small>החל מ-₪</small><b class="ltr">6,500</b></div>
+          <ul class="checks" style="margin-top:0;border-top:0;padding-top:0">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>ביקורת מותג ואבחון</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>רענון לוגו, פלטה וטיפוגרפיה</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>ערכת תבניות לסושיאל</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>מדריך שימוש מקוצר</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-lg btn-block">לבחירת החבילה</a>
+        </div></div>
+      </div>
+
+      <div class="reveal" style="--i:1">
+        <div class="card plan featured"><div class="inner pad" style="gap:1.5rem">
+          <div class="top"><h3>מותג חדש</h3><span class="tagpill">הכי נבחרת</span></div>
+          <p class="pitch">הכל מאפס — מהאסטרטגיה ועד הקובץ האחרון. החבילה שרוב הלקוחות בוחרים.</p>
+          <div class="price"><small>החל מ-₪</small><b class="ltr">12,000</b></div>
+          <ul class="checks" style="margin-top:0;border-top:0;padding-top:0">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>מחקר ואסטרטגיית מותג</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>לוגו ומערכת סימנים מלאה</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>Brand Book מלא</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>עיצוב דף נחיתה או אתר תדמית</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>3 חודשי ליווי ללא עלות</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-lg btn-block">לבחירת החבילה</a>
+        </div></div>
+      </div>
+
+      <div class="reveal" style="--i:2">
+        <div class="card plan"><div class="inner pad" style="gap:1.5rem">
+          <div class="top"><h3>ריטיינר חודשי</h3></div>
+          <p class="pitch">מעצבת קבועה בלי עלות של משרה. כמות שעות קבועה שאתם מנתבים לאן שצריך.</p>
+          <div class="price"><small>לחודש, החל מ-₪</small><b class="ltr">3,200</b></div>
+          <ul class="checks" style="margin-top:0;border-top:0;padding-top:0">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>מכסת שעות חודשית קבועה</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>עדיפות בלוח הזמנים</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>סושיאל, מודעות ומצגות</span></li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg><span>שיחת סנכרון דו-שבועית</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-lg btn-block">לבחירת החבילה</a>
+        </div></div>
+      </div>
+    </div>
+
+    <p class="note reveal">המחירים אינם כוללים מע״מ. פרויקטים מורכבים מתומחרים בנפרד אחרי שיחת ההיכרות.</p>
+  </div>
+</section>
+
+<!-- ═══════════ שאלות ═══════════ -->
+<section class="space" id="faq">
+  <div class="shell faq-grid">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i>לפני שתשאלו</span>
+      <h2>השאלות שכולם שואלים בשיחה הראשונה</h2>
+    </div>
+
+    <div class="reveal" id="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">כמה זה בעצם עולה?<svg class="icon chev"><use href="#i-chevron-down"/></svg></button>
+        <div class="acc-panel"><p>ריענון מותג מתחיל ב-₪6,500, מיתוג מלא ב-₪12,000, וריטיינר חודשי ב-₪3,200. המחיר הסופי נגזר מהיקף הנכסים ולוח הזמנים, ואני שולחת הצעת מחיר סגורה ומפורטת אחרי שיחת ההיכרות. אין תוספות באמצע הדרך.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">כמה זמן זה לוקח?<svg class="icon chev"><use href="#i-chevron-down"/></svg></button>
+        <div class="acc-panel"><p>מיתוג מלא: ארבעה עד שישה שבועות. ריענון: שניים עד שלושה. אתר או דף נחיתה: שלושה עד חמישה. אתם מקבלים לוח זמנים כתוב בתחילת הפרויקט ועדכון בכל סיום שלב.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">כמה סבבי תיקונים כלולים?<svg class="icon chev"><use href="#i-chevron-down"/></svg></button>
+        <div class="acc-panel"><p>שלושה סבבים בכל שלב — וזה כמעט תמיד יותר ממה שצריך, כי אנחנו מיישרים ציפיות באסטרטגיה ולא בעיצוב. אם בכל זאת צריך יותר, נדבר על זה. לא נריב על זה.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">הקבצים באמת שייכים לי?<svg class="icon chev"><use href="#i-chevron-down"/></svg></button>
+        <div class="acc-panel"><p>לגמרי. בסיום אתם מקבלים את כל קבצי המקור הפתוחים, את רישיונות הפונטים ואת מלוא זכויות השימוש המסחריות. אתם לא תלויים בי כדי לעשות שינוי קטן בעוד שנתיים.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">אפשר לעבוד מרחוק?<svg class="icon chev"><use href="#i-chevron-down"/></svg></button>
+        <div class="acc-panel"><p>רוב הלקוחות שלי מעולם לא פגשו אותי פנים מול פנים. זום, Figma ותיקייה משותפת — זה כל מה שצריך. אני עובדת עם עסקים בכל הארץ וגם בחו״ל.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ יצירת קשר ═══════════ -->
+<section class="space" id="contact" style="scroll-margin-top:6rem">
+  <div class="shell">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i>יצירת קשר</span>
+      <h2>בואו נבדוק אם אנחנו מתאימים</h2>
+      <p>שיחת היכרות של 30 דקות, ללא עלות וללא מצגת מכירה. בסוף השיחה יהיה לכם כיוון ברור לגבי המותג — גם אם בסוף לא נעבוד יחד.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- טופס -->
+      <div class="reveal">
+        <div class="card"><div class="inner pad" style="padding:1.75rem">
+          <form id="lead" novalidate>
+            <div class="pair">
+              <div class="field">
+                <label for="fullName">שם מלא</label>
+                <input class="control" id="fullName" name="fullName" autocomplete="name" placeholder="איך לפנות אליך?" aria-describedby="err-fullName" />
+                <p class="err" id="err-fullName"></p>
+              </div>
+              <div class="field">
+                <label for="email">אימייל</label>
+                <input class="control ltr" id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" style="text-align:start" aria-describedby="err-email" />
+                <p class="err" id="err-email"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="phone">טלפון <span class="opt">(לא חובה)</span></label>
+              <input class="control ltr" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="050-000-0000" style="text-align:start" aria-describedby="err-phone" />
+              <p class="err" id="err-phone"></p>
+            </div>
+
+            <div class="pair">
+              <div class="field">
+                <label for="projectType">סוג הפרויקט</label>
+                <select class="control" id="projectType" name="projectType" aria-describedby="err-projectType">
+                  <option value="">מה אתם צריכים?</option>
+                  <option>מיתוג מלא</option><option>ריענון מותג</option><option>אתר או דף נחיתה</option>
+                  <option>סושיאל ותוכן</option><option>אריזה ודפוס</option><option>עוד לא בטוח/ה</option>
+                </select>
+                <p class="err" id="err-projectType"></p>
+              </div>
+              <div class="field">
+                <label for="budget">תקציב משוער</label>
+                <select class="control" id="budget" name="budget" aria-describedby="err-budget">
+                  <option value="">טווח מוערך</option>
+                  <option>עד ₪5,000</option><option>₪5,000 – ₪15,000</option><option>₪15,000 – ₪35,000</option>
+                  <option>מעל ₪35,000</option><option>עוד לא יודע/ת</option>
+                </select>
+                <p class="err" id="err-budget"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">ספרו לי על הפרויקט</label>
+              <textarea class="control" id="message" name="message" rows="5" placeholder="מה העסק עושה, מה לא עובד היום, ומה תרצו שיקרה בסוף התהליך." aria-describedby="err-message"></textarea>
+              <p class="err" id="err-message"></p>
+            </div>
+
+            <div class="consent">
+              <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent" />
+              <div style="display:flex;flex-direction:column;gap:.25rem">
+                <label for="consent">אני מאשר/ת יצירת קשר חוזר בנוגע לפנייה הזו. הפרטים לא מועברים לאף גורם אחר.</label>
+                <p class="err" id="err-consent"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit">
+              <span class="lbl" style="display:flex;align-items:center;gap:.5rem">שליחת פנייה<svg class="icon"><use href="#i-arrow-left"/></svg></span>
+            </button>
+          </form>
+
+          <div class="success hidden" id="success">
+            <span class="ring"><svg class="icon" style="width:2rem;height:2rem"><use href="#i-check-circle"/></svg></span>
+            <h3>הפנייה נשלחה. תודה!</h3>
+            <p>קיבלתי את הפרטים ואחזור אליכם תוך יום עסקים אחד עם כמה שאלות ראשונות ותיאום לשיחה.</p>
+            <button class="btn btn-outline" id="again" style="margin-top:.5rem">שליחת פנייה נוספת</button>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ערוצים -->
+      <div class="reveal" style="--i:1">
+        <div class="card"><div class="inner pad" style="gap:1.5rem">
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <h3 style="font-size:1.25rem;font-weight:700;letter-spacing:-.01em">מעדיפים דרך אחרת?</h3>
+            <p style="font-size:.875rem;line-height:1.7;color:hsl(var(--muted-foreground))">כל הדרכים מגיעות אליי ישירות. בלי מזכירה, בלי צ׳אטבוט.</p>
+          </div>
+
+          <ul class="channels">
+            <li><a href="mailto:hello@noalavi.studio">
+              <span class="box v"><svg class="icon"><use href="#i-mail"/></svg></span>
+              <span class="txt"><small>אימייל</small><b class="ltr">hello@noalavi.studio</b></span></a></li>
+            <li><a href="https://wa.me/972540000000" target="_blank" rel="noopener noreferrer">
+              <span class="box c"><svg class="icon"><use href="#i-message"/></svg></span>
+              <span class="txt"><small>וואטסאפ</small><b>הודעה מהירה</b></span></a></li>
+            <li><a href="tel:+972540000000">
+              <span class="box v"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <span class="txt"><small>טלפון</small><b class="ltr">054-000-0000</b></span></a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <span class="box c"><svg class="icon"><use href="#i-instagram"/></svg></span>
+              <span class="txt"><small>אינסטגרם</small><b class="ltr">@noalavi.studio</b></span></a></li>
+          </ul>
+
+          <div class="sla"><svg class="icon"><use href="#i-clock"/></svg><p>מגיבה תוך יום עסקים אחד</p></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══════════ פוטר ═══════════ -->
+<footer>
+  <div class="shell wrap">
+    <div class="top">
+      <div class="about">
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <svg viewBox="0 0 40 40" style="width:2.5rem;height:2.5rem;flex:none" role="img" aria-label="לוגו">
+            <rect x="1.25" y="1.25" width="37.5" height="37.5" rx="12" fill="url(#logoGrad)" fill-opacity=".12" stroke="url(#logoGrad)" stroke-width="1.6"/>
+            <path d="M13 27.5V12.5L25.5 27.5V12.5" fill="none" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="28.6" cy="27" r="1.9" fill="hsl(var(--brand-fuchsia))"/>
+          </svg>
+          <span style="display:flex;flex-direction:column;line-height:1">
+            <b style="font-size:1rem;font-weight:700;letter-spacing:-.01em">נועה לביא</b>
+            <span class="ltr" style="margin-top:.25rem;font-size:.65rem;font-weight:500;letter-spacing:.28em;color:hsl(var(--muted-foreground))">NOA LAVI</span>
+          </span>
+        </div>
+        <p>עיצוב גרפי, מיתוג ושפה חזותית לעסקים שרוצים להיראות כמו שהם באמת.</p>
+      </div>
+
+      <nav aria-label="ניווט תחתון">
+        <ul>
+          <li><a href="#services">שירותים</a></li>
+          <li><a href="#work">עבודות</a></li>
+          <li><a href="#process">תהליך</a></li>
+          <li><a href="#packages">חבילות</a></li>
+          <li><a href="#faq">שאלות</a></li>
+          <li><a href="#contact" class="hot">יצירת קשר</a></li>
+        </ul>
+      </nav>
+
+      <ul class="social">
+        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם"><svg class="icon"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="לינקדאין"><svg class="icon"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="mailto:hello@noalavi.studio" aria-label="אימייל"><svg class="icon"><use href="#i-mail"/></svg></a></li>
+      </ul>
+    </div>
+
+    <div class="bottom">
+      <p>© <span class="ltr" id="year">2026</span> נועה לביא · כל הזכויות שמורות</p>
+      <p>עוצב ונבנה באהבה</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  /* ───── ניווט: פס התקדמות + מצב גלילה ───── */
+  const progress = $("#progress"), navwrap = $("#navwrap");
+  let ticking = 0;
+  function onScroll() {
+    cancelAnimationFrame(ticking);
+    ticking = requestAnimationFrame(function () {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+      navwrap.classList.toggle("scrolled", window.scrollY > 24);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ───── תפריט מובייל ───── */
+  const drawer = $("#drawer"), burger = $("#burger");
+  const setDrawer = (open) => {
+    drawer.dataset.open = String(open);
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => setDrawer(true));
+  $$("[data-close]", drawer).forEach((el) => el.addEventListener("click", () => setDrawer(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+
+  /* ───── הילת סמן ב-hero ───── */
+  const hero = $(".hero"), spotlight = $("#spotlight");
+  hero.addEventListener("mousemove", (e) => {
+    const r = hero.getBoundingClientRect();
+    spotlight.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    spotlight.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+
+  /* ───── זוהר שעוקב בכרטיסים ───── */
+  $$(".card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100) + "%");
+      card.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100) + "%");
+    });
+  });
+
+  /* ───── כפתור מגנטי ───── */
+  $$(".magnetic").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      if (reduced) return;
+      const r = btn.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 12;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * 12;
+      btn.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    });
+    btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+  });
+
+  /* ───── חשיפה בגלילה ───── */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    $$(".reveal").forEach((el) => io.observe(el));
+  } else {
+    $$(".reveal").forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ───── מונים ───── */
+  $$("[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count), suffix = el.dataset.suffix || "";
+    if (reduced || !("IntersectionObserver" in window)) { el.textContent = target + suffix; return; }
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now(), dur = 1400;
+      (function tick(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    }, { threshold: 0.4 });
+    io.observe(el);
+  });
+
+  /* ───── מרקיז ───── */
+  const clients = ["ALMENDA","FOLD","רוזטה","Nova Health","כרמל 12","MONO","Tidal","בית קפה שדרות"];
+  $("#marquee").innerHTML = clients.concat(clients).map((c, i) =>
+    '<li' + (i >= clients.length ? ' aria-hidden="true"' : '') + '>' + c + '</li>').join("");
+
+  /* ───── פורטפוליו: אמנות placeholder ───── */
+  const projects = [
+    { name:"ALMENDA", cat:"מיתוג מלא · קוסמטיקה טבעית", year:"2025", from:"--brand-violet", to:"--brand-fuchsia" },
+    { name:"FOLD", cat:"אתר ומערכת עיצוב · SaaS", year:"2025", from:"--brand-cyan", to:"--brand-violet" },
+    { name:"רוזטה", cat:"אריזה ותוויות · יין בוטיק", year:"2024", from:"--brand-fuchsia", to:"--brand-violet" },
+    { name:"MONO", cat:"זהות חזותית · אדריכלות", year:"2024", from:"--brand-violet", to:"--brand-cyan" },
+    { name:"כרמל 12", cat:"תפריט ומיתוג · מסעדה", year:"2024", from:"--brand-fuchsia", to:"--brand-cyan" },
+    { name:"Nova Health", cat:"אפליקציה · בריאות דיגיטלית", year:"2023", from:"--brand-cyan", to:"--brand-fuchsia" }
+  ];
+
+  function art(v) {
+    let g = "";
+    if (v === 0) {
+      g = '<circle cx="200" cy="150" r="52" stroke-opacity=".45"/><circle cx="200" cy="150" r="86"/>' +
+          '<circle cx="200" cy="150" r="120" stroke-opacity=".14"/><path d="M200 30v240M80 150h240" stroke-opacity=".1"/>';
+    } else if (v === 1) {
+      for (let i = 0; i < 14; i++)
+        g += '<path d="M' + (-140 + i * 40) + ' 320L' + (60 + i * 40) + ' -20" stroke-opacity="' + (0.1 + (i % 4) * 0.06) + '"/>';
+    } else if (v === 2) {
+      for (let i = 0; i < 7; i++)
+        g += '<path d="M40 ' + (268 - i * 34) + 'Q200 ' + (168 - i * 34) + ' 360 ' + (268 - i * 34) + '" stroke-opacity="' + (0.34 - i * 0.035) + '" stroke-width="1.8"/>';
+    } else if (v === 3) {
+      g = '<g fill="hsl(var(--foreground))" stroke="none">';
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 11; c++)
+        g += '<circle cx="' + (30 + c * 34) + '" cy="' + (26 + r * 34) + '" r="' + (1.6 + ((r + c) % 4) * 1.5) + '" fill-opacity="' + (0.08 + ((r * c) % 5) * 0.05) + '"/>';
+      g += "</g>";
+    } else if (v === 4) {
+      for (let i = 0; i < 9; i++)
+        g += '<path d="M-10 ' + (40 + i * 30) + 'C80 ' + (i * 30) + ' 150 ' + (100 + i * 30) + ' 230 ' + (50 + i * 30) +
+             'S380 ' + (20 + i * 30) + ' 410 ' + (70 + i * 30) + '" stroke-opacity="' + (0.26 - i * 0.02) + '"/>';
+    } else {
+      for (let i = 0; i < 6; i++)
+        g += '<rect x="' + (174 - i * 22) + '" y="' + (124 - i * 22) + '" width="' + (52 + i * 44) + '" height="' + (52 + i * 44) +
+             '" rx="' + (8 + i * 4) + '" stroke-opacity="' + (0.3 - i * 0.04) + '" transform="rotate(' + (i * 7) + ' 200 150)"/>';
+    }
+    return g;
+  }
+
+  $("#bento").innerHTML = projects.map(function (p, i) {
+    const gid = "pg" + i, sid = "ps" + i;
+    return '<div class="reveal" style="--i:' + (i % 3) + '"><article class="tile">' +
+      '<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="hsl(var(' + p.from + '))" stop-opacity=".55"/>' +
+            '<stop offset="100%" stop-color="hsl(var(' + p.to + '))" stop-opacity=".28"/></linearGradient>' +
+          '<radialGradient id="' + sid + '" cx=".3" cy=".2" r=".9">' +
+            '<stop offset="0%" stop-color="hsl(var(' + p.to + '))" stop-opacity=".5"/>' +
+            '<stop offset="100%" stop-color="hsl(var(' + p.to + '))" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="400" height="300" fill="url(#' + gid + ')"/>' +
+        '<rect width="400" height="300" fill="url(#' + sid + ')"/>' +
+        '<g fill="none" stroke="hsl(var(--foreground))" stroke-opacity=".22" stroke-width="1.4">' + art(i) + '</g>' +
+      '</svg>' +
+      '<div class="scrim"></div>' +
+      '<div class="meta"><span class="cat">' + p.cat + '</span>' +
+        '<div class="row"><h3>' + p.name + '</h3><span class="year ltr">' + p.year + '</span></div></div>' +
+      '<span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-left"/></svg></span>' +
+    '</article></div>';
+  }).join("");
+
+  // חשיפה + זוהר גם לתאים שנוצרו דינמית
+  if ("IntersectionObserver" in window) {
+    const io2 = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io2.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    $$("#bento .reveal").forEach((el) => io2.observe(el));
+  } else {
+    $$("#bento .reveal").forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ───── אקורדיון ───── */
+  $$("#accordion .acc-btn").forEach((btn) => {
+    const panel = btn.nextElementSibling;
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      $$("#accordion .acc-btn").forEach((other) => {
+        other.setAttribute("aria-expanded", "false");
+        other.nextElementSibling.style.height = "0px";
+      });
+      if (!open) {
+        btn.setAttribute("aria-expanded", "true");
+        panel.style.height = panel.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ───── טוסטים ───── */
+  function toast(kind, title, body) {
+    const el = document.createElement("div");
+    el.className = "toast " + (kind === "ok" ? "ok" : "bad");
+    el.innerHTML = '<svg class="icon"><use href="#' + (kind === "ok" ? "i-check-circle" : "i-alert") + '"/></svg>' +
+                   '<div><b></b><p></p></div>';
+    el.querySelector("b").textContent = title;
+    el.querySelector("p").textContent = body;
+    $("#toasts").appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+
+  /* ───── טופס ───── */
+  const form = $("#lead"), successBox = $("#success"), submitBtn = $("#submit");
+
+  const rules = {
+    fullName: (v) => (v.trim().length < 2 ? "נא למלא שם מלא" : v.trim().length > 80 ? "השם ארוך מדי" : ""),
+    email: (v) => (!v.trim() ? "נא למלא כתובת אימייל"
+      : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "כתובת האימייל לא נראית תקינה"),
+    phone: (v) => (!v.trim() ? "" : /^[\d+\-() ]{9,20}$/.test(v.trim()) ? "" : "מספר הטלפון לא נראה תקין"),
+    projectType: (v) => (v ? "" : "נא לבחור סוג פרויקט"),
+    budget: (v) => (v ? "" : "נא לבחור טווח תקציב"),
+    message: (v) => (v.trim().length < 10 ? "כמה מילים על הפרויקט יעזרו לי מאוד (לפחות 10 תווים)"
+      : v.trim().length > 1500 ? "ההודעה ארוכה מדי" : ""),
+    consent: (v) => (v ? "" : "צריך לאשר יצירת קשר חוזר")
+  };
+
+  function valueOf(name) {
+    const el = form.elements[name];
+    return el.type === "checkbox" ? el.checked : el.value;
+  }
+  function showError(name, msg) {
+    const el = form.elements[name];
+    $("#err-" + name).textContent = msg;
+    if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  function validate(name) { return showError(name, rules[name](valueOf(name))); }
+
+  Object.keys(rules).forEach((name) => {
+    const el = form.elements[name];
+    el.addEventListener("blur", () => validate(name));
+    el.addEventListener("change", () => { if ($("#err-" + name).textContent) validate(name); });
+    el.addEventListener("input", () => { if ($("#err-" + name).textContent) validate(name); });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const names = Object.keys(rules);
+    const ok = names.map(validate).every(Boolean);
+    if (!ok) {
+      const first = names.find((n) => $("#err-" + n).textContent);
+      form.elements[first].focus();
+      toast("bad", "יש שדות שצריך להשלים", "עברו על השדות המסומנים ונסו שוב.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.querySelector(".lbl").innerHTML = '<span class="spinner"></span>שולחת…';
+
+    // TODO: כאן מתחבר ה-backend (Supabase / Formspree / webhook). כרגע הדמיה בלבד.
+    setTimeout(function () {
+      submitBtn.disabled = false;
+      submitBtn.querySelector(".lbl").innerHTML = 'שליחת פנייה<svg class="icon"><use href="#i-arrow-left"/></svg>';
+      form.reset();
+      Object.keys(rules).forEach((n) => showError(n, ""));
+      form.classList.add("hidden");
+      successBox.classList.remove("hidden");
+      toast("ok", "הפנייה נשלחה. תודה!", "קיבלתי את הפרטים ואחזור אליכם תוך יום עסקים אחד.");
+    }, 900);
+  });
+
+  $("#again").addEventListener("click", function () {
+    successBox.classList.add("hidden");
+    form.classList.remove("hidden");
+    form.elements.fullName.focus();
+  });
+})();
+</script>
+</body>
+</html>
